@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotasPro — Sistema de Calificaciones</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Librerías externas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/table.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ═══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════ -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <div class="logo-text">Notas<span>Pro</span></div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat"><span>Total alumnos:</span><b id="h-total">0</b></div>
+      <div class="hstat"><span>Activos:</span><b id="h-active">0</b></div>
+      <div class="hstat"><span>Promedio gral:</span><b id="h-avg">—</b></div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       MAIN
+  ══════════════════════════════════════════ -->
+  <main>
+
+    <!-- Tarjetas de resumen -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Alumnos</div>
+        <div class="stat-value blue" id="s-total">0</div>
+        <div class="stat-sub">registrados en el sistema</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Promedio General</div>
+        <div class="stat-value green" id="s-avg">—</div>
+        <div class="stat-sub">sobre 100 puntos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Aprobados</div>
+        <div class="stat-value green" id="s-pass">0</div>
+        <div class="stat-sub">nota ≥ 60</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Reprobados</div>
+        <div class="stat-value red" id="s-fail">0</div>
+        <div class="stat-sub">nota &lt; 60</div>
+      </div>
+    </div>
+
+    <!-- Barra de control -->
+    <div class="control-bar">
+
+      <div class="search-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="Buscar alumno, CI, materia..." autocomplete="off">
+      </div>
+
+      <select id="filter-grado">
+        <option value="">Todos los grados</option>
+        <option>1° Primaria</option><option>2° Primaria</option><option>3° Primaria</option>
+        <option>4° Primaria</option><option>5° Primaria</option><option>6° Primaria</option>
+        <option>1° Secundaria</option><option>2° Secundaria</option><option>3° Secundaria</option>
+      </select>
+
+      <select id="filter-estado">
+        <option value="">Todos</option>
+        <option value="activo">Activos</option>
+        <option value="inactivo">Inactivos</option>
+      </select>
+
+      <select id="filter-nota">
+        <option value="">Todas las notas</option>
+        <option value="A">A (90–100)</option>
+        <option value="B">B (80–89)</option>
+        <option value="C">C (70–79)</option>
+        <option value="D">D (60–69)</option>
+        <option value="F">F (&lt;60)</option>
+      </select>
+
+      <button class="btn btn-ghost btn-sm" id="btn-clear-filters">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+        </svg>
+        Limpiar
+      </button>
+
+      <div class="export-group">
+        <button class="btn btn-ghost btn-sm" id="btn-csv">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+            <polyline points="14,2 14,8 20,8"/>
+          </svg>
+          CSV
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-excel">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 9 6 6M15 9l-6 6"/>
+          </svg>
+          Excel
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-pdf">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+            <polyline points="14,2 14,8 20,8"/>
+            <path d="M9 15h6M9 11h3"/>
+          </svg>
+          PDF
+        </button>
+      </div>
+
+      <button class="btn btn-primary" id="btn-add">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Nuevo Alumno
+      </button>
+
+    </div>
+
+    <!-- Tabla principal -->
+    <div class="table-wrap">
+      <div class="table-header">
+        <span class="table-title">Registro de Calificaciones</span>
+        <span class="table-count" id="table-count">0 registros</span>
+      </div>
+
+      <div class="tbl-scroll">
+        <table id="main-table">
+          <thead>
+            <tr>
+              <th data-col="ci">CI / ID <span class="sort-arrow"></span></th>
+              <th data-col="nombre">Nombre Completo <span class="sort-arrow"></span></th>
+              <th data-col="grado">Grado <span class="sort-arrow"></span></th>
+              <th data-col="materia">Materia <span class="sort-arrow"></span></th>
+              <th data-col="parcial1">P1 <span class="sort-arrow"></span></th>
+              <th data-col="parcial2">P2 <span class="sort-arrow"></span></th>
+              <th data-col="examen">Exam <span class="sort-arrow"></span></th>
+              <th data-col="promedio">Promedio <span class="sort-arrow"></span></th>
+              <th data-col="letra">Letra <span class="sort-arrow"></span></th>
+              <th data-col="estado">Estado <span class="sort-arrow"></span></th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <div id="empty-state" class="empty-state" style="display:none">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-text">No se encontraron registros con los filtros actuales</div>
+      </div>
+
+      <div class="pagination" id="pagination">
+        <span class="page-info" id="page-info"></span>
+        <div class="page-btns" id="page-btns"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     MODAL — FORMULARIO ALUMNO
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-alumno">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Nuevo Alumno</span>
+      <button class="btn-icon" id="modal-close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>CI / ID *</label>
+          <input type="text" id="f-ci" placeholder="1234567">
+          <span class="error-msg">Campo obligatorio</span>
+        </div>
+
+        <div class="form-group">
+          <label>Grado *</label>
+          <select id="f-grado">
+            <option value="">Seleccionar...</option>
+            <option>1° Primaria</option><option>2° Primaria</option><option>3° Primaria</option>
+            <option>4° Primaria</option><option>5° Primaria</option><option>6° Primaria</option>
+            <option>1° Secundaria</option><option>2° Secundaria</option><option>3° Secundaria</option>
+          </select>
+          <span class="error-msg">Seleccione un grado</span>
+        </div>
+
+        <div class="form-group">
+          <label>Nombres *</label>
+          <input type="text" id="f-nombre" placeholder="Juan Carlos">
+          <span class="error-msg">Campo obligatorio</span>
+        </div>
+
+        <div class="form-group">
+          <label>Apellidos *</label>
+          <input type="text" id="f-apellido" placeholder="González López">
+          <span class="error-msg">Campo obligatorio</span>
+        </div>
+
+        <div class="form-group full">
+          <label>Materia *</label>
+          <select id="f-materia">
+            <option value="">Seleccionar...</option>
+            <option>Matemática</option><option>Lengua y Literatura</option>
+            <option>Ciencias Naturales</option><option>Ciencias Sociales</option>
+            <option>Inglés</option><option>Educación Física</option>
+            <option>Música</option><option>Arte</option>
+            <option>Informática</option><option>Religión</option>
+          </select>
+          <span class="error-msg">Seleccione una materia</span>
+        </div>
+
+        <div class="form-group">
+          <label>Parcial 1 (0–100) *</label>
+          <input type="number" id="f-p1" placeholder="85" min="0" max="100">
+          <span class="error-msg">Valor entre 0 y 100</span>
+        </div>
+
+        <div class="form-group">
+          <label>Parcial 2 (0–100) *</label>
+          <input type="number" id="f-p2" placeholder="78" min="0" max="100">
+          <span class="error-msg">Valor entre 0 y 100</span>
+        </div>
+
+        <div class="form-group">
+          <label>Examen Final (0–100) *</label>
+          <input type="number" id="f-exam" placeholder="90" min="0" max="100">
+          <span class="error-msg">Valor entre 0 y 100</span>
+        </div>
+
+        <div class="form-group">
+          <label>Promedio</label>
+          <input type="text" id="f-prom" readonly class="readonly" placeholder="Automático">
+        </div>
+
+        <div class="form-group full">
+          <label>Observaciones</label>
+          <input type="text" id="f-obs" placeholder="Notas adicionales...">
+        </div>
+
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="modal-cancel">Cancelar</button>
+      <button class="btn btn-success" id="modal-save">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Guardar
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     MODAL — CONFIRMACIÓN
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal confirm-modal">
+    <div class="modal-header">
+      <span class="modal-title" id="confirm-title">Confirmar acción</span>
+    </div>
+    <div class="modal-body">
+      <p class="confirm-msg" id="confirm-msg"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="confirm-cancel">Cancelar</button>
+      <button class="btn btn-danger" id="confirm-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Notificaciones -->
+<div class="toast-container" id="toast-container"></div>
+
+
+<!-- Scripts propios -->
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/export.js"></script>
+<script src="js/events.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

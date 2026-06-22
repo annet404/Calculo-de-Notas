@@ -1,0 +1,53 @@
+/* ═══════════════════════════════════════════════
+   responsive.css
+   Adaptaciones para pantallas pequeñas
+═══════════════════════════════════════════════ */
+
+/* ── Tablet (≤ 900px) ─────────────────────── */
+@media (max-width: 900px) {
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full {
+    grid-column: 1;
+  }
+
+  .control-bar select {
+    width: 120px;
+  }
+}
+
+/* ── Móvil (≤ 600px) ──────────────────────── */
+@media (max-width: 600px) {
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-stats {
+    display: none;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  .control-bar {
+    padding: 12px;
+  }
+
+  .export-group {
+    margin-left: 0;
+  }
+
+  .modal {
+    max-width: calc(100vw - 32px);
+    margin: 0 16px;
+  }
+}

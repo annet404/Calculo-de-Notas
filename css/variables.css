@@ -1,0 +1,46 @@
+/* ═══════════════════════════════════════════════
+   variables.css
+   Tokens de diseño: colores, tipografía, espaciado
+═══════════════════════════════════════════════ */
+
+:root {
+  /* Fondos */
+  --bg:       #0d1117;
+  --bg2:      #161b22;
+  --bg3:      #1c2433;
+  --bg4:      #21262d;
+
+  /* Bordes */
+  --border:   #30363d;
+  --border2:  #484f58;
+
+  /* Textos */
+  --text:     #e6edf3;
+  --text2:    #8b949e;
+  --text3:    #6e7681;
+
+  /* Colores de acento */
+  --accent:   #58a6ff;
+  --accent2:  #1f6feb;
+
+  /* Semánticos */
+  --green:    #3fb950;
+  --green2:   #238636;
+  --red:      #f85149;
+  --red2:     #da3633;
+  --yellow:   #d29922;
+  --yellow2:  #e3b341;
+  --purple:   #bc8cff;
+  --orange:   #f0883e;
+
+  /* Tipografía */
+  --font-main: 'Sora', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Bordes redondeados */
+  --radius:   8px;
+  --radius2:  12px;
+
+  /* Sombras */
+  --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+}

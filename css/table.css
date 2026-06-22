@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════
+   table.css
+   Tabla de calificaciones y paginación
+═══════════════════════════════════════════════ */
+
+/* ── Contenedor de tabla ──────────────────── */
+.table-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  overflow: hidden;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.table-count {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  background: var(--bg3);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+/* ── Scroll horizontal ────────────────────── */
+.tbl-scroll {
+  overflow-x: auto;
+}
+
+/* ── Tabla ────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead tr {
+  background: var(--bg3);
+}
+
+th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--text3);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color .15s;
+}
+
+th:hover {
+  color: var(--text2);
+}
+
+th.sorted {
+  color: var(--accent);
+}
+
+td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+tr:hover td {
+  background: rgba(48, 54, 61, .3);
+}
+
+/* Filas de alumnos inactivos */
+tr.inactive td {
+  opacity: .4;
+}
+
+/* Celda de nombre con subtítulo */
+.td-nombre-main {
+  font-weight: 500;
+}
+
+.td-nombre-sub {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* CI con fuente mono */
+.td-ci {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text2);
+}
+
+/* Nota numérica */
+.td-promedio {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* Celda de acciones */
+.actions-cell {
+  display: flex;
+  gap: 4px;
+}
+
+/* ── Paginación ───────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.page-info {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.page-btns {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.page-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  transition: all .15s;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.page-btn.active {
+  background: var(--accent2);
+  color: #fff;
+  border-color: var(--accent2);
+}
+
+.page-btn:disabled {
+  opacity: .3;
+  cursor: default;
+}
